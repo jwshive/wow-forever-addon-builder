@@ -1,0 +1,31 @@
+name: Forever client compatibility
+description: Report behavior affected by a World of Warcraft: Forever client update.
+title: "[Forever compatibility]: "
+labels: ["compatibility"]
+body:
+  - type: input
+    id: build
+    attributes:
+      label: Verified Forever client build
+    validations:
+      required: true
+  - type: input
+    id: interface
+    attributes:
+      label: Verified interface number
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence and reproduction
+      description: Separate live-client observations from documentation or static analysis.
+    validations:
+      required: true
+  - type: checkboxes
+    id: scope
+    attributes:
+      label: Scope confirmation
+      options:
+        - label: This report concerns World of Warcraft: Forever, not Retail or another flavor.
+          required: true

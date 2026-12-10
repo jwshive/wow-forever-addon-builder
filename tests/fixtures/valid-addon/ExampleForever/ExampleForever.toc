@@ -1,0 +1,7 @@
+## Interface: 99999
+## Title: Example Forever Addon
+## Notes: Deterministic validator fixture
+## Version: 0.1.0
+## SavedVariables: ExampleForeverDB
+
+Core.lua

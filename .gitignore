@@ -1,0 +1,19 @@
+# SPDX-License-Identifier: Apache-2.0
+
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+.venv/
+venv/
+
+build/
+dist/
+*.zip
+SHA256SUMS
+
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

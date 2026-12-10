@@ -1,0 +1,23 @@
+name: Guidance correction
+description: Propose a correction to inaccurate, unsafe, or ambiguous skill guidance.
+title: "[Guidance]: "
+labels: ["documentation"]
+body:
+  - type: input
+    id: location
+    attributes:
+      label: File and section
+    validations:
+      required: true
+  - type: textarea
+    id: current
+    attributes:
+      label: Current problem
+    validations:
+      required: true
+  - type: textarea
+    id: proposed
+    attributes:
+      label: Proposed correction and evidence
+    validations:
+      required: true

@@ -1,0 +1,47 @@
+# SPDX-License-Identifier: Apache-2.0
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+
+      - name: Verify repository
+        run: python scripts/verify_repository.py
+
+      - name: Run tests
+        run: python -m unittest discover -s tests -v
+
+      - name: Build distributions
+        run: python scripts/build_distributions.py --output build
+
+      - name: Verify distributions
+        run: python scripts/verify_distribution.py build/*.zip
+
+      - name: Upload validation artifacts
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: skill-distributions-${{ github.sha }}
+          path: |
+            build/*.zip
+            build/SHA256SUMS
+          if-no-files-found: error
+          retention-days: 14
